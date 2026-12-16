@@ -1,0 +1,8 @@
+V4.0.0
+- Rebuilt NUI and admin workflow.
+- Added create, edit, delete and admin force-lock/unlock handlers.
+- Added per-door job/grade access and interaction distance editing.
+- Added server-side proximity, permission and cooldown checks.
+- Added persisted JSON data and legacy V1/V2 migration attempt.
+- Added live lock/unlock prompt and NUI status updates.
+- Added deletion confirmation and input validation.

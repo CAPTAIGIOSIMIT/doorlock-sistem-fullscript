@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TOX1KCAP | Door Admin V4</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="gamePrompt" class="game-prompt hidden">
+    <div id="promptIcon" class="prompt-icon locked">🔒</div>
+    <div class="prompt-copy">
+      <span id="promptState">ΚΛΕΙΔΩΜΕΝΗ</span>
+      <strong id="promptName">Πόρτα</strong>
+    </div>
+    <div class="prompt-key">E</div>
+    <span class="prompt-hint">LOCK / UNLOCK</span>
+  </div>
+
+  <div id="selectionBanner" class="selection-banner hidden">
+    <span class="target-pulse"></span>
+    <div class="selection-copy"><strong>ΕΠΙΛΟΓΗ ΠΟΡΤΑΣ</strong><small>Στόχευσε πάνω στην πόρτα και πάτησε E · BACKSPACE ακύρωση</small></div>
+    <span class="selection-key">E</span>
+  </div>
+
+  <main id="app" class="app hidden">
+    <div class="panel">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-logo"><span>t</span><i></i></div>
+          <div class="brand-name"><strong>TOX1KCAP <b>DOOR ADMIN</b></strong><small>SECURITY CONTROL CENTER <span>•</span> V4.0</small></div>
+        </div>
+        <div class="top-actions"><span class="system-status"><i></i> SYSTEM ONLINE</span><button id="closeBtn" class="close-btn" aria-label="Close">×</button></div>
+      </header>
+
+      <section class="hero">
+        <div>
+          <div class="eyebrow"><span></span> ACCESS MANAGEMENT</div>
+          <h1>Door <em>Control.</em></h1>
+          <p>Διαχείριση κλειδαριών, πρόσβασης και ασφαλών χώρων.</p>
+        </div>
+        <div class="framework-card"><span class="framework-icon">⌘</span><div><small>FRAMEWORK</small><strong>ESX LEGACY</strong></div></div>
+      </section>
+
+      <section class="stats">
+        <article class="stat-card"><div class="stat-top">ΣΥΝΟΛΟ ΠΟΡΤΩΝ <span>▦</span></div><strong id="totalCount">0</strong><small>REGISTERED DOORS</small></article>
+        <article class="stat-card"><div class="stat-top">ΚΛΕΙΔΩΜΕΝΕΣ <span class="red">▣</span></div><strong id="lockedCount" class="red-text">0</strong><small>SECURED ACCESS</small></article>
+        <article class="stat-card"><div class="stat-top">ΞΕΚΛΕΙΔΩΤΕΣ <span class="green">▢</span></div><strong id="unlockedCount" class="green-text">0</strong><small>OPEN ACCESS</small></article>
+      </section>
+
+      <section class="toolbar">
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="text" placeholder="Αναζήτηση πόρτας..." autocomplete="off"></label>
+        <select id="statusFilter" class="filter-select" aria-label="Status filter"><option value="all">Όλες οι καταστάσεις</option><option value="locked">Κλειδωμένες</option><option value="unlocked">Ξεκλειδωμένες</option></select>
+        <button id="addBtn" class="primary-btn"><span>＋</span> ΠΡΟΣΘΗΚΗ ΠΟΡΤΑΣ</button>
+      </section>
+
+      <section class="list-heading"><div>ΚΑΤΑΧΩΡΗΜΕΝΕΣ ΠΟΡΤΕΣ <span id="listCount">0</span></div><div class="list-columns"><span>ΚΑΤΑΣΤΑΣΗ</span><span>ΠΡΟΣΒΑΣΗ</span><span>ΕΝΕΡΓΕΙΕΣ</span></div></section>
+      <section id="doorList" class="door-list"></section>
+      <section id="emptyState" class="empty-state hidden"><div class="empty-symbol">⌑</div><strong>Δεν βρέθηκαν πόρτες</strong><p>Πρόσθεσε νέα πόρτα ή άλλαξε τα φίλτρα αναζήτησης.</p></section>
+      <footer class="panel-footer"><span><i></i> TOX1KCAP DOORLOCK V4.0</span><span>ΑΥΤΟΜΑΤΗ ΑΠΟΘΗΚΕΥΣΗ ΕΝΕΡΓΗ</span></footer>
+    </div>
+  </main>
+
+  <div id="modalBackdrop" class="modal-backdrop hidden">
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <header class="modal-header"><div><span class="modal-kicker">DOOR CONFIGURATION</span><h2 id="modalTitle">Προσθήκη πόρτας</h2></div><button id="modalClose" class="close-btn modal-close" aria-label="Close">×</button></header>
+      <div id="selectedInfo" class="selected-info hidden"><span class="selected-check">✓</span><div><strong>Η πόρτα επιλέχθηκε</strong><small id="selectedCoords">Οι συντεταγμένες καταγράφηκαν</small></div></div>
+      <label class="field-label" for="doorName">ΟΝΟΜΑ ΠΟΡΤΑΣ</label>
+      <input id="doorName" class="field-input" maxlength="60" placeholder="π.χ. Police Station - Main Entrance">
+      <label class="field-label" for="jobRules">ΠΡΟΣΒΑΣΗ JOB <span>ΠΡΟΑΙΡΕΤΙΚΟ</span></label>
+      <textarea id="jobRules" class="field-input textarea" rows="3" placeholder="police:0, ambulance:2, mechanic:0"></textarea>
+      <div class="field-hint">Μορφή: <b>job:minimum_grade</b>. Πολλαπλά jobs χωρισμένα με κόμμα. Κενό = δημόσια πρόσβαση (ανάλογα με το config).</div>
+      <div class="distance-field"><div><label class="field-label" for="doorDistance">ΑΠΟΣΤΑΣΗ ΑΛΛΗΛΕΠΙΔΡΑΣΗΣ</label><small>Πόσο κοντά πρέπει να βρίσκεται ο παίκτης.</small></div><div class="distance-input-wrap"><input id="doorDistance" type="number" min="1" max="5" step="0.5" value="2.0"><span>METERS</span></div></div>
+      <div id="modalError" class="modal-error hidden"></div>
+      <footer class="modal-actions"><button id="cancelModal" class="secondary-btn">ΑΚΥΡΩΣΗ</button><button id="saveModal" class="primary-btn">ΑΠΟΘΗΚΕΥΣΗ <span>→</span></button></footer>
+    </section>
+  </div>
+
+  <div id="confirmBackdrop" class="confirm-backdrop hidden">
+    <section class="confirm-card" role="dialog" aria-modal="true">
+      <div class="confirm-icon">!</div>
+      <h3>Διαγραφή πόρτας;</h3>
+      <p id="confirmText">Η πόρτα θα αφαιρεθεί οριστικά από το σύστημα.</p>
+      <div class="confirm-actions"><button id="confirmCancel" class="secondary-btn">ΑΚΥΡΩΣΗ</button><button id="confirmDelete" class="danger-btn">ΔΙΑΓΡΑΦΗ</button></div>
+    </section>
+  </div>
+
+  <div id="toastArea" class="toast-area"></div>
+  <script src="app.js"></script>
+</body>
+</html>
